@@ -1,5 +1,7 @@
 # SentinelLab Lite
 
+[![SentinelLab tests](https://github.com/Sathursha29/SentinelLab-Lite/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Sathursha29/SentinelLab-Lite/actions/workflows/tests.yml)
+
 A single-host Ubuntu lab for investigating repeated SSH login failures. It turns authentication logs into reviewable cases, samples established TCP connections and exports redacted incident reports.
 
 **Python 3.12 · SQLite · FastAPI · ReportLab**  
