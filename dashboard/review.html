@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentinelLab Lite · Security overview</title>
+<style>
+:root{color-scheme:dark;--bg:#090f19;--pane:#101a29;--line:#223146;--muted:#9cacc2;--mint:#54e3c0;--blue:#79a6ff;--gold:#ffc271;--pink:#ff879e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4ff;font:14px/1.5 system-ui,sans-serif}header{background:#0d1522;border-bottom:1px solid var(--line)}.wrap{max-width:1340px;margin:auto;padding:0 4%}.row,nav,button,.brand,.status{display:flex;align-items:center;gap:10px}.row{justify-content:space-between;flex-wrap:wrap}header .row{min-height:70px}.brand{font-size:19px;font-weight:720;letter-spacing:-.6px}.brand span{font:600 10px monospace;letter-spacing:1px;background:#153334;color:var(--mint);border-radius:4px;padding:4px 6px}nav{gap:22px}button,select,input{font:inherit;color:inherit;background:#162235;border:1px solid #304159;border-radius:7px;padding:7px 12px}button,select,a{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}nav button{height:69px;padding:0 3px;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--muted);font-weight:550}nav .on{color:var(--mint);border-color:currentColor}a{color:var(--muted);text-decoration:none}a:hover{color:white}.status{color:var(--mint);font-size:12px}.status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,31px);letter-spacing:-1px}h2{font-size:16px;letter-spacing:-.2px}p,small,footer{color:var(--muted);font-size:12px}h2+p{margin-top:4px}.title{margin:28px 0 21px}.tools{display:flex;align-items:center;gap:12px}.cards,.split{display:grid;gap:16px;margin-bottom:16px}.cards{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.45fr 1fr}.panel,.card{background:var(--pane);border:1px solid var(--line);border-radius:13px;padding:21px;min-width:0}.card{background:linear-gradient(125deg,#142134,#101a29);padding:17px 19px}.card strong{display:block;font-size:32px;line-height:1.45;letter-spacing:-1px;font-weight:620;font-variant-numeric:tabular-nums}.card .row{color:#c3cfe0;font-size:13px}.icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,currentColor 11%,transparent)}svg{display:block}.chart{margin:18px 0 4px;position:relative}.chart svg{width:100%;height:195px}.chart circle{cursor:crosshair}.hint{min-height:20px;font:12px monospace;color:var(--mint)}.donut{height:145px;width:145px;border-radius:50%;margin:20px auto;display:grid;place-items:center}.hole{display:grid;align-content:center;width:119px;height:119px;border-radius:50%;background:var(--pane);text-align:center}.hole b{font-size:26px}.legend{display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center}.legend button{font-size:12px;padding:0;background:none;border:none;color:#c8d5e7;gap:5px}.legend button:hover{text-decoration:underline}i{display:inline-block;width:8px;height:8px;border-radius:2px}.pill{display:inline-block;font-size:12px;padding:4px 9px;background:#1c2b41;border-radius:6px;color:#c5d5ef}.sub{padding:13px 0;border-bottom:1px solid var(--line)}.sub:last-child{border:0}.warn{color:var(--gold)}.green{color:var(--mint)}.link{border:none;background:none;color:var(--mint);padding:0;font-size:13px}footer{padding:12px 0 35px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}td{font-variant-numeric:tabular-nums}progress{accent-color:var(--mint);width:100%}.empty{text-align:center;padding:30px 0;color:var(--muted)}.empty b{color:#e3eaf8;display:block;margin:10px}.empty svg{margin:auto;color:var(--mint)}[hidden]{display:none!important}#error{background:#412334;padding:12px;border-radius:8px;margin:15px 0}#sampleAge{color:var(--gold)}.tools select{font-size:12px}
+@media(max-width:1000px){.split{grid-template-columns:1.3fr 1fr}.card,.panel{padding:15px}.cards,.split{gap:10px}.wrap{padding:0 2.5%}.card .icon{display:none}nav{gap:12px}}
+@media(max-width:780px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}header .row{padding-top:12px}nav{order:3;width:100%;gap:25px}nav button{height:40px}.card strong{font-size:25px}.title{margin:18px 0}.brand{font-size:17px}.tools{flex-wrap:wrap}.status{font-size:11px}header a{display:none}input{max-width:185px}}
+progress{display:block;height:6px;margin-top:5px;border:0;border-radius:6px;overflow:hidden;background:#26364b}progress::-webkit-progress-bar{background:#26364b}progress::-webkit-progress-value{background:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}
+#unknowns{margin-top:15px}#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:17px}
+#groups article{background:#0c1522;border-radius:9px;padding:14px;overflow-wrap:anywhere}
+#groups progress{margin-top:12px}#practice{border:1px solid #776039;background:#211e1c;border-radius:13px;margin-top:14px;padding:19px}
+#practice h2{color:var(--gold)}#practice .task{margin:14px 0;padding:15px;background:#121c29;border-radius:9px}
+#practice select{padding:6px;font-size:13px}#launch{color:var(--gold);border-color:#776039}
+#cases .empty{background:#0d1624;margin:16px 0;border-radius:9px}
+#types td:last-child{min-width:130px}#types td{padding-block:9px}
+#practice .row p{margin-top:6px}#practice .task p{max-width:530px}
+dialog{background:#101a29;color:#edf5ff;border:1px solid #37516b;border-radius:14px;width:min(515px,94vw);padding:24px}dialog::backdrop{background:#040b14cf}dialog a{display:inline-block;border-radius:7px;background:#54e3c0;color:#072620;padding:10px 16px;font-weight:650}dialog a:hover{color:#072620;background:#a1fae7}dialog a[hidden]{display:none}#details{margin:14px 0 20px}#details p{margin-top:14px;font-size:14px}.task button{color:var(--mint)}#cases button{font-size:12px;padding:5px 8px}#cases td{padding:10px 6px}
+</style></head>
+<body>
+<header><div class="wrap row"><div class="brand"><svg width="31" height="36" viewBox="0 0 32 36" fill="none" stroke="#54e3c0" stroke-width="2.4"><path d="M16 2 29 7V17Q28 27 16 34Q4 27 3 17V7Z"/><path d="M23 12H12L9 16l13 4-3 4h-9"/></svg>SentinelLab <span>LITE</span></div>
+<nav><button class="on" data-go="overview">Overview</button><button data-go="events">Events</button><button data-go="alerts">SSH alerts</button></nav>
+<div class="tools"><span class="status" id="status">Connecting</span><a href="/docs" target="_blank" rel="noopener">API docs ↗</a></div></div></header>
+<main class="wrap">
+<div class="title row"><div><h1 id="heading">Security overview</h1><p id="stamp">Loading stored observations…</p></div><div class="tools"><select id="poll" aria-label="Dashboard refresh interval"><option value="15">Every 15s</option><option value="60">Every 60s</option><option value="0">Paused</option></select><button id="refresh">↻ &nbsp;Refresh</button></div></div>
+<div hidden id="error" role="alert"></div>
+<div hidden id="content">
+<section id="overview">
+<div class="cards" id="cards"></div>
+<div class="split">
+<div class="panel"><div class="row"><div><h2>TCP activity</h2><p>Established sockets per snapshot</p></div><select id="range" aria-label="Number of recent snapshots"><option value="20">Last 20</option><option value="60">Last 60</option><option value="10">Last 10</option></select></div>
+<div class="chart" id="graph"></div><div id="hint" class="hint"></div><p id="sampleAge"></p></div>
+<div class="panel"><div class="row"><h2>Event mix</h2><button class="link" data-go="events">All events ↗</button></div><p>All stored authentication records</p>
+<div class="donut" id="ring"><div class="hole"><b id="count"></b><small id="focus">Events</small></div></div><div class="legend" id="legend"></div></div>
+</div>
+<div class="split">
+<div class="panel"><div class="row"><h2>Review priorities</h2><button class="link" data-go="alerts">SSH alerts ↗</button></div><p>Active SSH alerts and global peers · highest scores first</p><div id="queue"></div></div>
+<div class="panel"><div class="row"><h2>Threat intelligence</h2><span class="pill">Spamhaus DROP</span></div><p>Local cache · no automatic downloads</p><div id="intel"></div></div>
+</div></section>
+<section id="events" hidden class="panel"><div class="row"><h2>Authentication events</h2><input type="search" id="filter" placeholder="Filter event types" aria-label="Filter event types"></div><div id="types" class="scroll"></div>
+<div id="unknowns"><div class="row"><h2>Unclassified records by service</h2><span class="pill" id="unknownCount"></span></div>
+<p>These records have no event label. Bars show each service’s share of unclassified records across all dates.</p><div id="groups"></div></div></section>
+<section id="alerts" hidden class="panel"><div class="row"><h2>SSH alert history</h2><select id="state" aria-label="Alert status"><option value="">All statuses</option><option>open</option><option>investigating</option><option>resolved</option></select></div><p>Up to 100 records, active alerts first. Times shown in your browser’s timezone.</p><div id="cases" class="scroll"></div><p>To update a case in Ubuntu, run <code>python -m database.alerts status ID investigating</code> with its numeric ID.</p>
+<div class="row sub"><div><h2>Practice alert review</h2><p>Two simulated SSH episodes. Your stored alerts stay unchanged.</p></div><button id="launch">Start demo</button></div>
+<div id="practice" hidden><div class="row"><h2>Training only · Synthetic alerts</h2><button id="closeDemo">Exit demo</button></div>
+<p>Practice triage in this tab. Exiting or reloading resets your changes.</p>
+<div id="tasks"></div><div class="row"><strong id="remaining" aria-live="polite"></strong><button id="reset">Reset cases</button></div></div></section>
+</div>
+<footer class="row"><span>Local workspace &nbsp; / &nbsp; Read-only</span><span>Refresh reads saved data. Run monitor.py separately to collect new samples.</span></footer>
+</main>
+<dialog id="reviewBox" aria-labelledby="caseTitle"><div class="row"><h2 id="caseTitle">Incident review</h2><button id="dismiss">Close</button></div><div id="details" aria-live="polite"></div><a id="exportPdf" hidden download>Download PDF ↓</a></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString(),date=t=>new Date(t).toLocaleString(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const colors=['#54e3c0','#799fff','#ffc271','#ab94ff','#61738d'];
+const icons=['M4 5h16v14H4z M8 10h8 M8 14h5','M12 3 2 20h20z M12 9v5 M12 16v1','M4 7h16v13H4z M8 7V5a4 4 0 0 1 8 0v2 M12 12v3','M2 12h5l3-8 4 16 3-8h5'];
+const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>';
+let d,busy=false,timer;
+function chart(){
+ if(!d)return;
+ const rows=d.samples.slice(-Number($('range').value)),box=$('graph'),w=Math.max(250,box.clientWidth),n=rows.length;
+ $('hint').textContent=''; $('sampleAge').textContent='';
+ if(!n){box.textContent='No snapshots collected yet.';return}
+ const max=Math.max(4,Math.ceil(Math.max(...rows.map(r=>r[2]))/4)*4),x=i=>n===1?w/2:28+i*(w-46)/(n-1),y=v=>162-148*v/max;
+ let svg='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#54e3c0" stop-opacity=".35"/><stop offset="1" stop-color="#54e3c0" stop-opacity=".01"/></linearGradient></defs>';
+ for(let i=0;i<5;i++){const a=max*i/4;svg+='<path stroke="#27374b" stroke-dasharray="4 4" d="M28 '+y(a)+' H'+(w-15)+'"/><text x="1" y="'+(y(a)+4)+'">'+a+'</text>'}
+ const line=rows.map((r,i)=>x(i)+' '+y(r[2])).join(' L');
+ svg+='<path fill="url(#fade)" d="M'+line+' L'+x(n-1)+' 162 L'+x(0)+' 162Z"/><path fill="none" stroke="#54e3c0" stroke-width="2.5" stroke-linejoin="round" d="M'+line+'"/>';
+ const label=i=>'#'+rows[i][0]+' · '+date(rows[i][1])+' · '+rows[i][2]+' sockets · '+rows[i][3]+' skipped';
+ rows.forEach((r,i)=>{if(i%Math.ceil(n/6)===0)svg+='<text text-anchor="middle" x="'+x(i)+'" y="186">#'+r[0]+'</text>';svg+='<circle tabindex="0" data-i="'+i+'" cx="'+x(i)+'" cy="'+y(r[2])+'" r="'+(n>24?2.5:4)+'" fill="#54e3c0" stroke="#102b30"><title>'+esc(label(i))+'</title></circle>'});
+ box.innerHTML='<svg role="group" aria-label="Socket counts by snapshot ID" fill="#9cacc2" font-size="11">'+svg+'</svg>';
+ const show=i=>$('hint').textContent=label(i);show(n-1);
+ box.querySelectorAll('circle').forEach(el=>el.onfocus=el.onmouseenter=()=>show(+el.dataset.i));box.onmouseleave=()=>show(n-1);
+ const age=Math.floor((Date.now()-Date.parse(rows[n-1][1]))/60000);
+ if(age>=2)$('sampleAge').textContent='Last sample '+fmt(age)+' min ago. Collection may be paused.';
+}
+function mix(){
+ const e=d.events,groups={Sessions:0,Unknown:0,Failures:0,Keyring:0,Other:0};
+ for(const [k,v] of Object.entries(e.by_type))groups[k.startsWith('session_')?'Sessions':k==='unknown'?'Unknown':['failed_login','authentication_failure'].includes(k)?'Failures':k.startsWith('keyring_')?'Keyring':'Other']+=v;
+ let offset=0,stops=[];$('legend').replaceChildren();
+ const show=(name,val)=>{$('count').textContent=fmt(val);$('focus').textContent=name};
+ show('Events',e.total);
+ Object.entries(groups).forEach(([k,v],i)=>{if(!v)return;const end=offset+100*v/e.total;stops.push(colors[i]+' '+offset+'% '+end+'%');offset=end;
+ const b=document.createElement('button');b.innerHTML='<i style="background:'+colors[i]+'"></i>'+k+' '+fmt(v);
+ b.onfocus=b.onmouseenter=b.onclick=()=>show(k,v);b.onblur=b.onmouseleave=()=>show('Events',e.total);$('legend').append(b)});
+ $('ring').style.background=stops.length?'conic-gradient('+stops.join(',')+')':'#27374b';
+}
+let demoRows=[];
+$('dismiss').onclick=()=>$('reviewBox').close();
+let requestNumber=0;
+async function inspectCase(mode,number,state){
+ const seq=++requestNumber, training=mode==='training';
+ const url='/review/'+mode+'/'+number+'?'+(training?'state='+encodeURIComponent(state):'');
+ $('caseTitle').textContent=(training?'Training only · Demo #':'Stored SSH alert #')+number;
+ $('exportPdf').hidden=true;$('details').textContent='Loading case…';$('reviewBox').showModal();
+ try{
+ const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error();
+ const r=await res.json();if(seq!==requestNumber)return;
+ const fields=[['Severity',r.severity],['Status',r.status],['First failure',date(r.first)],['Last failure',date(r.last)],['Failed records',r.total],['Peak in five minutes',r.peak]];
+ const note=training?'Synthetic failures only. This PDF includes the current practice status.':
+ 'Successful SSH login records for the same source and host from the first failure through 15 minutes after the last failure: '+r.success_records+'. Unusable timestamps: '+r.invalid_times+'.';
+ $('details').innerHTML=fields.map(([k,v])=>'<div class="row sub"><span>'+k+'</span><b>'+esc(v)+'</b></div>').join('')+'<p>'+esc(note)+'</p><p>Check the account history before deciding whether access was unauthorized. PDF times use UTC.</p>';
+ $('exportPdf').href=url+'&pdf=true';$('exportPdf').hidden=false
+ }catch{if(seq===requestNumber)$('details').textContent='Could not load this case. Check the server and refresh.'}
+}
+$('cases').onclick=e=>{const id=e.target.dataset.caseId;if(id)inspectCase('stored',id)};
+function practice(){
+ const box=$('tasks');box.replaceChildren();
+ const count=()=>{const n=demoRows.filter(r=>r[6]!=='resolved').length;$('remaining').textContent=n+' active training case'+(n===1?'':'s')};
+ demoRows.forEach(r=>{
+ const card=document.createElement('div');card.className='row task';
+ const info=document.createElement('div'),title=document.createElement('b'),note=document.createElement('p');
+ title.textContent='Demo #'+r[0]+' · '+r[5].toUpperCase()+' · '+r[3]+' failures within 5 min';
+ title.style.color=r[5]==='high'?'var(--pink)':'var(--gold)';
+ note.textContent='Simulated host · '+date(r[1])+' – '+new Date(r[2]).toLocaleTimeString();
+ info.append(title,note);const sel=document.createElement('select');
+ sel.setAttribute('aria-label','Demo alert '+r[0]+' status');
+ for(const name of ['open','investigating','resolved'])sel.add(new Option(name,name));
+ sel.value=r[6];sel.onchange=()=>{r[6]=sel.value;count()};
+ const review=document.createElement('button');review.textContent='Review & PDF';review.onclick=()=>inspectCase('training',r[0],r[6]);card.append(info,sel,review);box.append(card)
+ });count()
+}
+$('launch').onclick=async()=>{
+ $('launch').disabled=true;
+ try{
+ const res=await fetch('/api/training',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!res.ok)throw Error();const demo=await res.json();if(!demo.synthetic)throw Error();
+ demoRows=demo.cases;practice();$('practice').hidden=false;$('launch').hidden=true;
+ $('practice').scrollIntoView({block:'nearest'});
+ }catch{$('launch').textContent='Retry demo'}finally{$('launch').disabled=false}
+};
+$('closeDemo').onclick=()=>{demoRows=[];$('tasks').replaceChildren();$('practice').hidden=true;$('launch').hidden=false};
+$('reset').onclick=()=>{demoRows.forEach(r=>r[6]='open');practice()};
+function groups(u){
+ $('unknownCount').textContent=fmt(u.total)+' records';
+ $('groups').innerHTML=u.services.map(([name,n])=>'<article><div class="row"><span>'+esc(name)+'</span><b>'+fmt(n)+'</b></div><progress value="'+n+'" max="'+u.total+'"></progress></article>').join('')||'No unclassified records.';
+}
+function tables(){
+ if(!d)return;
+ const entries=Object.entries(d.events.by_type).sort((a,b)=>b[1]-a[1]).filter(([k])=>k.replaceAll('_',' ').includes($('filter').value.toLowerCase().replaceAll('_',' ')));
+ const table=(headers,rows)=>rows.length?'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<div class="empty">No matching records</div>';
+ $('types').innerHTML=table(['Event type','Records','Share of total'],entries.map(([k,v])=>'<tr><td>'+esc(k.replaceAll('_',' '))+'</td><td>'+fmt(v)+'</td><td>'+(100*v/d.events.total).toFixed(1)+'%<progress value="'+v+'" max="'+d.events.total+'"></progress></td></tr>'));
+ $('cases').innerHTML=table(['ID','Review','First seen','Last seen','Peak','Events','Severity','Status'],d.cases.filter(r=>!$('state').value||r[6]===$('state').value).map(r=>'<tr><td>'+Number(r[0])+'</td><td><button data-case-id="'+Number(r[0])+'">Review &amp; PDF</button></td>'+r.slice(1).map((v,i)=>'<td>'+esc(i===0||i===1?date(v):v)+'</td>').join('')+'</tr>'));
+}
+function render(){
+ const e=d.events,a=d.alerts,n=d.network,c=d.coverage;
+ $('cards').innerHTML=[['Auth events',e.total,fmt(e.by_type.unknown||0)+' unclassified',0],['Auth failures',(e.by_type.authentication_failure||0)+(e.by_type.failed_login||0),'Failure records',2],['Active SSH alerts',a.active,fmt(a.total)+' total alerts',3],['Global peers',n.unique_global_peers,fmt(n.global_observations)+' socket observations',1]].map(([k,v,h,col],i)=>'<div class="card"><div class="row">'+k+'<span class="icon" style="color:'+colors[col]+'">'+icon(i)+'</span></div><strong>'+fmt(v)+'</strong><p>'+h+'</p></div>').join('');
+ const row=(k,v)=>'<div class="row sub"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';
+ const incomplete=d.feeds.some(f=>f.state!=='available');
+ $('queue').innerHTML=d.top.length?d.top.map(([score,name])=>row(name,score+' pts')).join('')+'<p>Showing '+d.top.length+' of '+d.findings+' findings. Scores indicate review priority.</p>':'<div class="empty">'+icon(0)+'<b>No scored findings</b>'+(incomplete?'DROP coverage incomplete.':!n.unique_global_peers?'No global peers recorded.':'No active SSH cases or peer matches in stored data.')+'</div>';
+ $('intel').innerHTML=d.feeds.map(f=>row('IPv'+f.version+' feed',f.state==='available'?fmt(f.ranges)+' ranges':f.state)).join('')+row('Global peers checked',fmt((c.match||0)+(c.no_match||0))+' / '+n.unique_global_peers)+row('Peer matches',((c.match||0)+(c.no_match||0))?fmt(c.match||0):'Unavailable')+(incomplete?'<p class="warn">Refresh the feed with python -m intelligence.drop_check --scan</p>':'');
+ mix();tables();chart();
+ if(!d.cases.length)$('cases').innerHTML='<div class="empty">'+icon(2)+'<b>No stored SSH alerts</b>Five failures from the same source on one host within five minutes trigger review.</div>';
+}
+function go(view){
+ if(!['events','alerts'].includes(view))view='overview';
+ for(const id of ['events','alerts','overview'])$(id).hidden=id!==view;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
+ $('heading').textContent=({events:'Event breakdown',alerts:'SSH alerts',overview:'Security overview'})[view];
+ if(view==='overview')chart()
+}
+async function update(){
+ if(busy)return;busy=true;$('refresh').disabled=true;
+ try{
+ const [res,extra]=await Promise.all(['/api/console','/api/unclassified'].map(url=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)})));
+ if(!extra.ok)throw Error();groups(await extra.json());
+ if(!res.ok)throw Error();
+ d=await res.json();$('content').hidden=false;render();$('error').hidden=true;
+ $('status').textContent='API online';$('status').style.color='';$('stamp').textContent='All stored data  ·  Refreshed '+new Date().toLocaleTimeString();
+ }catch{
+ $('status').textContent='API unavailable';$('status').style.color='var(--pink)';$('error').hidden=false;$('error').textContent='Cannot load the dashboard. Check the local server and databases.'+(d?' Showing previous results.':'');
+ }finally{busy=false;$('refresh').disabled=false}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+window.onhashchange=()=>go(location.hash.slice(1));window.onresize=chart;
+$('range').onchange=chart;$('filter').oninput=$('state').onchange=tables;$('refresh').onclick=update;
+$('poll').onchange=()=>{clearInterval(timer);if(+$('poll').value)timer=setInterval(update,1000*+$('poll').value)};
+go(location.hash.slice(1));$('poll').onchange();update()
+</script></body></html>
