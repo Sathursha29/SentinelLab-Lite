@@ -5,6 +5,32 @@ A single-host Ubuntu lab for investigating repeated SSH login failures. It turns
 **Python 3.12 · SQLite · FastAPI · ReportLab**  
 [Ubuntu setup](docs/ubuntu-setup.md) · [SOC walkthrough](docs/soc-walkthrough.md) · [Evaluation code](evaluation/ssh_eval.py)
 
+## Dashboard tour
+
+![Overview showing 946 authentication events, 42 failures, zero active SSH alerts and 19 global peers](docs/screenshots/overview.webp)
+
+**Why did 42 authentication failures produce zero SSH alerts?** In this Ubuntu lab, 41 came from `gdm-password` and one from `polkit-agent-helper-1`. None qualified as failed SSH logins.
+
+<details>
+<summary>Inspect the 287 unclassified events</summary>
+
+![Event breakdown and unclassified records grouped by service](docs/screenshots/events.webp)
+
+The parser read these records but could not assign an event type. The two largest groups, polkitd and systemd-logind, account for 209 of the 287 records. These are useful starting points for improving parser coverage.
+
+</details>
+
+<details>
+<summary>Practice SSH triage with two synthetic cases</summary>
+
+![Training panel with a resolved high-severity case and an open medium-severity case](docs/screenshots/training.webp)
+
+The training panel shows 12 failures in one case and six in another. Changing a training status leaves the stored alert history untouched.
+
+</details>
+
+*Screenshots come from different development runs before the login and PDF controls were added. Counts can vary between views.*
+
 ## What earns an alert?
 
 Five failed SSH logins from the same IP to the same host within five minutes trigger review. The boundary is inclusive. A peak of ten or more raises severity to high. A gap longer than five minutes separates episodes.
